@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boran &middot; Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed 402 x 874 mobile frame, faithful to the Figma design -->
+  <div class="phone" role="application" aria-label="Boran home screen">
+
+    <!-- Profile / hero section. Each element is positioned against the phone
+         frame using the design's absolute coordinates, so they are siblings,
+         not nested inside the card background. -->
+    <div class="profile-card" aria-hidden="true"></div>
+
+    <!-- Car hero banner: tall source image cropped to its top strip -->
+    <div class="hero" aria-hidden="true">
+      <img src="assets/car-hero.png" alt="" />
+    </div>
+
+    <!-- Circular avatar (photo clipped to a circle, matching the Figma mask) -->
+    <div class="avatar">
+      <img src="assets/avatar.png" alt="Boran Cao avatar" />
+    </div>
+
+    <h1 class="name">Boran Cao</h1>
+    <p class="greeting">Wanna learn something new today?</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Study</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Skill Pack</span>
+      </div>
+    </div>
+
+    <!-- Navigation cards -->
+    <button class="nav-card nav-learning" data-route="learning" type="button">
+      <span class="nav-shadow" aria-hidden="true"></span>
+      <span class="nav-face" aria-hidden="true"></span>
+      <svg class="nav-arrow arrow-left" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span class="nav-label">My Learning</span>
+      <img class="nav-art cat-stretch" src="assets/cat-stretch.png" alt="" aria-hidden="true" />
+    </button>
+
+    <button class="nav-card nav-teaching" data-route="teaching" type="button">
+      <span class="nav-shadow" aria-hidden="true"></span>
+      <span class="nav-face" aria-hidden="true"></span>
+      <img class="nav-art cat-walk" src="assets/cat-walk.png" alt="" aria-hidden="true" />
+      <span class="nav-label">My Teaching</span>
+      <svg class="nav-arrow arrow-right" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </button>
+
+    <button class="nav-card nav-partners" data-route="partners" type="button">
+      <span class="nav-shadow" aria-hidden="true"></span>
+      <span class="nav-face" aria-hidden="true"></span>
+      <span class="nav-label">Learning Partners</span>
+    </button>
+
+    <!-- Bottom tab bar -->
+    <nav class="tab-bar" aria-label="Primary">
+      <button class="tab is-active" data-tab="menu" aria-label="Menu" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="21" y1="6" x2="3" y2="6"></line>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+          <line x1="17" y1="18" x2="3" y2="18"></line>
+        </svg>
+      </button>
+      <button class="tab" data-tab="awards" aria-label="Awards" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="7"></circle>
+          <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+        </svg>
+      </button>
+      <button class="tab" data-tab="settings" aria-label="Settings" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button class="tab" data-tab="profile" aria-label="Profile" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
