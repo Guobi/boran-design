@@ -90,8 +90,59 @@ Defined in [`script.js`](script.js):
 Both handlers currently `console.log` the selection and include comments showing
 where to wire real navigation (e.g. `location.hash`).
 
+## UX review & recommendations
+
+A professional UX pass on the current design, ordered by impact. These are design
+suggestions for the *next iteration* — the implementation above is a faithful
+build of the design as it stands today.
+
+### High impact
+
+1. **Rework the hero banner.** It currently uses a Maserati portfolio "design
+   sheet" whose embedded labels are unreadable at phone size and don't relate to
+   a learning app. Replace it with a purpose-built header, or shrink it so the
+   greeting/CTA leads instead.
+2. **Fix the inverted header hierarchy.** The name "Boran Cao" (36px) is larger
+   and bolder than the actual call-to-action "Wanna learn something new today?"
+   (20px). De-emphasize the name; make the greeting/CTA the anchor.
+3. **Give the nav cards information scent.** "My Learning / My Teaching / Learning
+   Partners" are bare labels. Add metadata (progress %, course counts, active
+   students) to turn navigation into a dashboard that answers "what should I do
+   now?".
+4. **Add one clear primary action.** Everything on screen has equal weight. A
+   prominent "Continue learning" / "Start today's lesson" button would give the
+   home screen an obvious primary task.
+
+### Consistency & clarity
+
+5. **Unify the card arrows.** "My Learning" uses a left arrow, "My Teaching" a
+   right arrow, and "Learning Partners" none — implying different behaviors. Use
+   one consistent affordance (e.g. a right chevron) on all three, or drop arrows.
+6. **Reserve a consistent zone for the cat illustrations.** They currently overlap
+   the labels and sit on opposite sides across cards. Keep them clear of text and
+   consistently placed, or reduce them to a subtle background flourish.
+7. **Replace the offset "shadow" rectangles with real drop shadows.** The solid
+   `#a8a6a4`/`#b3a497` strips peeking from one side read as misalignment; a soft,
+   consistent drop shadow communicates depth more cleanly.
+8. **Clarify the stats.** "12 Study / 3 Skill Pack" lacks units and a timeframe
+   (12 what?). Label them clearly ("12 lessons this week") and consider a streak
+   or progress ring for motivation.
+
+### Accessibility
+
+9. **Give the tab bar a visible active state** so users know which tab they're on,
+   and consider short text labels — several icons (e.g. align-left for "home") are
+   ambiguous icon-only.
+10. **Increase breathing room and touch targets.** Apply a consistent spacing
+    scale (8/16/24px) and a bit more padding inside cards for comfort and tap
+    accuracy.
+11. **Design empty/loading states.** Decide what a brand-new user (0 study, no
+    partners) sees, and surface a recommended next action.
+
 ## Possible next steps
 
+- Address the UX recommendations above, starting with the primary CTA, card
+  metadata, and tab-bar active state.
 - Make the layout responsive (fill a phone viewport / adapt on desktop).
 - Build out the destination screens and wire up real navigation.
 - Extract repeated card markup into a reusable component if moving to a framework.
